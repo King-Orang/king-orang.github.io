@@ -13306,6 +13306,10 @@
                         },
                         {
                             "type": "stat",
+                            "name": "damMult.EchoCast:1.Space Glide Damage"
+                        },
+                        {
+                            "type": "stat",
                             "name": "damMult.EchoCast:4.Per Tick"
                         },
                         {
@@ -15430,7 +15434,7 @@
                         {
                             "name": "Single Beam",
                             "multipliers": [
-                                34,
+                                35,
                                 0,
                                 0,
                                 0,
@@ -18134,6 +18138,11 @@
                             "abil": "melee",
                             "name": "total_beams",
                             "value": 1
+                        },
+                        {
+                            "type": "stat",
+                            "name": "nConvBase:0.Single Beam",
+                            "value": -2.5
                         }
                     ]
                 }
