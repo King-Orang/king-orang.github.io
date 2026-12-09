@@ -4154,7 +4154,8 @@
             "properties": {
                 "aoe": 4,
                 "range": 3,
-                "hits": 1
+                "hits": 1,
+                "crush_aoe_mult": 1
             },
             "effects": [
                 {
@@ -4850,7 +4851,8 @@
                 "icon": "node_2"
             },
             "properties": {
-                "crush_mult": 1.6
+                "crush_mult": 0.6,
+                "crush_aoe_mult": 0.5
             },
             "effects": [
                 {
@@ -4860,17 +4862,6 @@
                     "hits": {
                         "Bash Hit": "Bash.crush_mult"
                     }
-                },
-                {
-                    "type": "raw_stat",
-                    "bonuses": [
-                        {
-                            "type": "prop",
-                            "abil": "Bash",
-                            "name": "hits",
-                            "value": -1
-                        }
-                    ]
                 }
             ]
         },
@@ -6357,17 +6348,40 @@
             "effects": [
                 {
                     "type": "stat_scaling",
+                    "slider": false,
+                    "round": false,
+                    "inputs": [
+                        {
+                            "type": "prop",
+                            "abil": "Bash",
+                            "name": "crush_aoe_mult"
+                        }
+                    ],
+                    "output": {
+                        "type": "prop",
+                        "abil": "Bash",
+                        "name": "aoe",
+                        "mult": true
+                    },
+                    "scaling": [
+                        1
+                    ]
+                },
+                {
+                    "type": "stat_scaling",
                     "slider": true,
                     "slider_name": "Corrupted",
                     "output": {
                         "type": "prop",
                         "abil": "Bash",
-                        "name": "aoe"
+                        "name": "aoe",
+                        "mult": true
                     },
                     "scaling": [
-                        0.04
+                        0.01
                     ],
-                    "max": 1.6
+                    "base": 1,
+                    "max": 1.4
                 }
             ]
         },
@@ -7187,13 +7201,6 @@
                             "name": "hits",
                             "mult": true,
                             "value": "War Scream.pressure_bash_hits"
-                        },
-                        {
-                            "type": "prop",
-                            "abil": "Bash",
-                            "name": "crush_mult",
-                            "mult": true,
-                            "value": 2
                         }
                     ]
                 },
@@ -8822,7 +8829,8 @@
             },
             "properties": {
                 "health": 200,
-                "num_orbs": 2
+                "num_orbs": 2,
+                "orb_dps_mult": 5
             },
             "effects": [
                 {
@@ -8851,7 +8859,7 @@
                         {
                             "name": "Total Orb DPS",
                             "hits": {
-                                "Per Melee (max)": 1.25
+                                "Per Orb": "Ophanim.orb_dps_mult"
                             }
                         }
                     ]
@@ -10604,6 +10612,18 @@
                     "base_spell": 1,
                     "target_part": "Sunflare Healing per Second",
                     "power": 0.05
+                },
+                {
+                    "type": "raw_stat",
+                    "toggle": "Activate Sunflare",
+                    "bonuses": [
+                        {
+                            "type": "prop",
+                            "abil": "Ophanim",
+                            "name": "orb_dps_mult",
+                            "value": 4.5
+                        }
+                    ]
                 }
             ]
         },
@@ -16120,7 +16140,7 @@
         },
         {
             "display_name": "Mystic Masks",
-            "desc": "When casting Uproot, instead wear one of the Mystic Masks. (Shift + Uproot to equip the previous mask) </br> Lunatic: +15% Damage Bonus to Self    -15% Resistance Bonus to Self </br> Heretic: +40% Walk Speed to Self    -10% Damage Bonus to Self </br> Fanatic: +20% Resistance Bonus to Self    -25% Walk Speed to Self",
+            "desc": "When casting Uproot, instead wear one of the Mystic Masks. (Shift + Uproot to equip the previous mask) </br> Lunatic: +15% Damage Bonus to Self<br>&emsp;&emsp;&emsp;&emsp;-15% Resistance Bonus to Self </br>Heretic: +40% Walk Speed to Self<br>&emsp;&emsp;&emsp;&emsp;-10% Damage Bonus to Self </br> Fanatic: +20% Resistance Bonus to Self<br>&emsp;&emsp;&emsp;&emsp;-25% Walk Speed to Self",
             "base_abil": "Uproot",
             "archetype": "Ritualist",
             "archetype_req": 2,
@@ -16859,7 +16879,7 @@
         },
         {
             "display_name": "Artist's Immersion",
-            "desc": "Your Masks reduce the cost of different spells based on the active Mask. </br> Lunatic: -35% Aura Cost Heretic: -50% Haul Cost Fanatic: -65% Totem Cost",
+            "desc": "Your Masks reduce the cost of different spells based on the active Mask. </br> Lunatic: -35% Aura Cost <br> Heretic: -50% Haul Cost <br> Fanatic: -65% Totem Cost",
             "base_abil": "Uproot",
             "archetype": "Ritualist",
             "archetype_req": 6,

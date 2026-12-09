@@ -830,7 +830,8 @@
                 "class": "Warrior",
                 "base_abil": "Bash",
                 "properties": {
-                    "hellfire_bashes": 1
+                    "hellfire_bashes": 1,
+                    "aoe": 3
                 },
                 "effects": [
                     {
@@ -4982,32 +4983,14 @@
         "abilities": [
             {
                 "class": "Warrior",
-                "base_abil": "Bak'al's Grasp",
+                "base_abil": "Bash",
                 "dependencies": [
                     "Final Crush"
                 ],
-                "properties": {},
-                "effects": [
-                    {
-                        "type": "stat_scaling",
-                        "slider": false,
-                        "inputs": [
-                            {
-                                "type": "prop",
-                                "abil": "Bash",
-                                "name": "aoe"
-                            }
-                        ],
-                        "output": {
-                            "type": "prop",
-                            "abil": "Bash",
-                            "name": "crush_mult"
-                        },
-                        "scaling": [
-                            0.025
-                        ]
-                    }
-                ]
+                "properties": {
+                    "crush_aoe_mult": 0.5
+                },
+                "effects": []
             }
         ]
     },
