@@ -2014,7 +2014,7 @@
                         "behavior": "overwrite",
                         "slider": true,
                         "slider_name": "Spell Copies",
-                        "slider_max": 1
+                        "slider_max": 4
                     }
                 ]
             }
