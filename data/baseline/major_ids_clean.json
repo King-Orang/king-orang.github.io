@@ -3405,12 +3405,6 @@
                                     0,
                                     0
                                 ]
-                            },
-                            {
-                                "name": "Total Damage",
-                                "hits": {
-                                    "Single Beam": 11
-                                }
                             }
                         ]
                     }
@@ -3612,7 +3606,7 @@
     },
     "ICE_STORM": {
         "displayName": "Ice Storm",
-        "description": "Arrow Shield and Snowstorm's radius' increase by 6 blocks. Arrow Shield's charges are doubled, but no longer give defense.",
+        "description": "Arrow Shield's radius is increased by 6 blocks, and enemies in range will be slowed by 40%. Arrow Shield's charges are doubled, but no longer give defense.",
         "abilities": [
             {
                 "class": "Archer",
